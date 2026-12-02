@@ -1,0 +1,66 @@
+{
+  "oof_roc_auc": 0.8977810097989827,
+  "brier_raw": 0.08202546205741955,
+  "brier_calibrated": 0.08008650027444729,
+  "global_importance": {
+    "Overtime": 0.7055000066757202,
+    "Tenure (years)": 0.6482999920845032,
+    "Promotion gap (share of tenure)": 0.4180000126361847,
+    "Years since last promotion": 0.41499999165534973,
+    "Stock option level": 0.4068000018596649,
+    "Job role": 0.3174999952316284,
+    "Department": 0.26570001244544983,
+    "Salary vs role median": 0.259799987077713,
+    "Business travel": 0.25290000438690186,
+    "Salary vs department median": 0.1881999969482422,
+    "Share of tenure with current manager": 0.14839999377727509,
+    "Education field": 0.12430000305175781,
+    "Education level": 0.11659999936819077,
+    "No promotion in 5+ years": 0.11469999700784683,
+    "Environment satisfaction": 0.0917000025510788,
+    "Years with current manager": 0.08550000190734863,
+    "Training uptake ratio (taken / offered)": 0.06970000267028809,
+    "Salary": 0.06679999828338623,
+    "Training sessions offered (last yr)": 0.05290000140666962,
+    "Job satisfaction": 0.050999999046325684,
+    "Training sessions taken (last yr)": 0.04179999977350235,
+    "Share of tenure in current role": 0.041600000113248825,
+    "Commute distance (km)": 0.04019999876618385,
+    "Self vs manager rating gap": 0.03889999911189079,
+    "Self rating": 0.034699998795986176,
+    "Relationship satisfaction": 0.02669999934732914,
+    "Years in current role": 0.026200000196695328,
+    "Manager rating": 0.024399999529123306,
+    "Work-life balance": 0.02410000003874302,
+    "Overall satisfaction (avg of 4 dimensions)": 0.02250000089406967
+  },
+  "bands": [
+    {
+      "risk_band": "High",
+      "employees": 171,
+      "actual_leavers": 138,
+      "observed_attrition_rate": 0.807,
+      "active_employees": 33,
+      "share_of_all_leavers": 0.5847
+    },
+    {
+      "risk_band": "Medium",
+      "employees": 172,
+      "actual_leavers": 43,
+      "observed_attrition_rate": 0.25,
+      "active_employees": 129,
+      "share_of_all_leavers": 0.1822
+    },
+    {
+      "risk_band": "Low",
+      "employees": 936,
+      "actual_leavers": 55,
+      "observed_attrition_rate": 0.0588,
+      "active_employees": 881,
+      "share_of_all_leavers": 0.2331
+    }
+  ],
+  "active_high_risk": 33,
+  "active_medium_risk": 129,
+  "unscored": 191
+}

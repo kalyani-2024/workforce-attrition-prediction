@@ -1,0 +1,16 @@
+attribute,group,employees,actual_attrition_rate,flagged_high_rate,recall,leavers
+gender,Female,595,0.175,0.124,0.558,104
+gender,Male,560,0.202,0.15,0.619,113
+gender,Non-Binary,109,0.174,0.119,0.526,19
+gender,Prefer Not To Say,15,0.0,0.0,,0
+age_band,26-30,329,0.261,0.14,0.512,86
+age_band,31-35,125,0.08,0.04,0.2,10
+age_band,36+,305,0.075,0.046,0.478,23
+age_band,<=25,520,0.225,0.204,0.692,117
+ethnicity,American Indian or Alaska Native,50,0.22,0.12,0.364,11
+ethnicity,Asian or Asian American,113,0.159,0.106,0.611,18
+ethnicity,Black or African American,186,0.167,0.097,0.516,31
+ethnicity,Mixed or multiple ethnic groups,198,0.162,0.076,0.438,32
+ethnicity,Native Hawaiian,25,0.2,0.04,0.2,5
+ethnicity,Other,16,0.125,0.062,0.5,2
+ethnicity,White,691,0.198,0.171,0.664,137

@@ -1,0 +1,4 @@
+risk_band,employees,actual_leavers,observed_attrition_rate,active_employees,share_of_all_leavers
+High,171,138,0.807,33,0.585
+Medium,172,43,0.25,129,0.182
+Low,936,55,0.059,881,0.233
