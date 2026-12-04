@@ -1,0 +1,49 @@
+Step,Table,Check,RowsAffected,Action
+Extract,Employee,rows loaded,1470,none
+Extract,PerformanceRating,rows loaded,6709,none
+Extract,EducationLevel,rows loaded,5,none
+Extract,RatingLevel,rows loaded,5,none
+Extract,SatisfiedLevel,rows loaded,5,none
+Staging,Employee,values with leading/trailing spaces,358,trimmed
+Staging,PerformanceRating,values with leading/trailing spaces,0,trimmed
+Staging,EducationLevel,values with leading/trailing spaces,3,trimmed
+Staging,RatingLevel,values with leading/trailing spaces,1,trimmed
+Staging,SatisfiedLevel,values with leading/trailing spaces,1,trimmed
+DQ,Employee,missing values (all columns),0,none needed
+DQ,PerformanceRating,missing values (all columns),0,none needed
+DQ,Employee,duplicate EmployeeID,0,none needed
+DQ,PerformanceRating,duplicate PerformanceID,0,none needed
+DQ,PerformanceRating,duplicate EmployeeID + ReviewDate,0,none needed
+DQ,PerformanceRating,reviews with unknown EmployeeID,0,would be rejected
+DQ,Employee,Education ID not in EducationLevel lookup,0,would be rejected
+DQ,PerformanceRating,EnvironmentSatisfaction not in SatisfiedLevel lookup,0,would be rejected
+DQ,PerformanceRating,JobSatisfaction not in SatisfiedLevel lookup,0,would be rejected
+DQ,PerformanceRating,RelationshipSatisfaction not in SatisfiedLevel lookup,0,would be rejected
+DQ,PerformanceRating,WorkLifeBalance not in SatisfiedLevel lookup,0,would be rejected
+DQ,PerformanceRating,SelfRating not in RatingLevel lookup,0,would be rejected
+DQ,PerformanceRating,ManagerRating not in RatingLevel lookup,0,would be rejected
+DQ,Employee,Age outside 18-70,0,none needed
+DQ,Employee,Salary <= 0,0,none needed
+DQ,Employee,HireDate after snapshot date,0,none needed
+DQ,Employee,YearsInMostRecentRole > YearsAtCompany,0,none needed
+DQ,Employee,YearsSinceLastPromotion > YearsAtCompany,0,none needed
+DQ,Employee,YearsWithCurrManager > YearsAtCompany,0,none needed
+DQ,Employee,stayers whose tenure does not match hire date,0,none needed
+Clean,Employee,leavers given an estimated exit year (HireYear + YearsAtCompany),237,derived EstExitYear
+DQ,PerformanceRating,review dated BEFORE employee's hire date,1141,"flagged invalid, excluded from analysis"
+DQ,PerformanceRating,review dated >1 year AFTER leaver's estimated exit,404,"flagged invalid, excluded from analysis"
+DQ,PerformanceRating,training taken > training offered,823,kept; TrainingRatio capped at 1
+DQ,PerformanceRating,training offered = 0 (ratio undefined),0,TrainingRatio set to NULL
+DQ,Employee,employees with no valid review,253,kept; review features left NULL
+Profile,Employee,Attrition = Yes,237,16.1% of employees - imbalanced target
+Load,DimDate,rows loaded into warehouse,4018,ok
+Load,DimDepartment,rows loaded into warehouse,3,ok
+Load,DimJobRole,rows loaded into warehouse,14,ok
+Load,DimEducation,rows loaded into warehouse,5,ok
+Load,DimSatisfaction,rows loaded into warehouse,5,ok
+Load,DimRating,rows loaded into warehouse,5,ok
+Load,DimEmployee,rows loaded into warehouse,1470,ok
+Load,FactEmployeeSnapshot,rows loaded into warehouse,1470,ok
+Load,FactPerformanceReview,rows loaded into warehouse,6709,ok
+Load,warehouse,foreign key violations,0,none expected
+ML,ml_employee_features,rows (one per employee),1470,handed to Person B
