@@ -28,6 +28,22 @@ GEMINI_API_KEY=your-key            # Google Gemini (default model gemini-3.5-fla
 and everything else still runs. To regenerate only the notes: `cd src && python ai_insights.py --refresh`
 (add `--provider gemini|claude|template` to force one).
 
+## UI demo (live ML + AI)
+
+```bash
+streamlit run app.py        # http://localhost:8501
+```
+
+The app runs the trained model live: **XGBoost** scores each employee, **TreeSHAP** explains the score, and an
+**LLM** (Gemini or Claude) writes a retention plan from those SHAP drivers when you click *Generate*. Views:
+**Overview**, **Risk watchlist**, **Employee AI analysis** (SHAP drivers, live AI retention plan, what-if simulator
+that rescores the employee as you change salary, overtime, travel, promotion, training, satisfaction) and
+**Model & fairness**. The model, processed features and warehouse are committed so the app runs without the pipeline.
+
+**Hosting (Streamlit Community Cloud):** share.streamlit.io → *Create app* → this repo, branch `main`, file `app.py`,
+Python 3.12 → *Advanced settings → Secrets*: `GEMINI_API_KEY = "..."` (or `ANTHROPIC_API_KEY`). Without a key
+everything works except live AI plan generation.
+
 ## What's where
 
 | Deliverable | File |

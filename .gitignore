@@ -3,9 +3,9 @@
 .env.*
 # raw/regenerable data (Kaggle datasets are downloaded by src/download_data.py)
 data/raw/
-data/warehouse/
-data/processed/
 models/*.joblib
+# shipped for the hosted demo app (app.py)
+!models/attrition_model.joblib
 # python / editor
 __pycache__/
 *.pyc
